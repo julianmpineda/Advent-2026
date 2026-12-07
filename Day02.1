@@ -1,0 +1,39 @@
+import java.io.*;
+import java.util.*;
+
+public class day02 {
+    public static void main(String[] args) {
+        String program = "";
+
+        try {
+            File myObj = new File("src/data/data02.txt");
+            Scanner myReader = new Scanner(myObj);
+            program = myReader.nextLine();
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        }
+
+        final long startTime = System.currentTimeMillis();
+        int distance = 0;
+        HashMap<Character, Integer> map = new HashMap<>();
+
+        map.put('r', 0);
+        map.put('o', 1);
+        map.put('y', 2);
+        map.put('g', 3);
+        map.put('b', 4);
+        map.put('v', 5);
+
+        String waypoints = "roygbvroygbv";
+        int robot = 0;
+
+        for (char c : program.toCharArray()) {
+            String s = waypoints.substring(robot + 1);
+            distance += s.indexOf(c) + 1;
+            robot = map.get(c);
+        }
+
+        System.out.print("Part 1: " + distance);
+        System.out.println(", " + (System.currentTimeMillis() - startTime) + "ms");
+    }
+}
