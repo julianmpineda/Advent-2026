@@ -1,0 +1,83 @@
+import java.io.*;
+import java.util.*;
+
+public class day02 {
+    public static void main(String[] args) {
+
+        String program = "";
+
+        try {
+            File myObj = new File("src/data/data02.txt");
+            Scanner myReader = new Scanner(myObj);
+            program = myReader.nextLine();
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        }
+
+        final long startTime = System.currentTimeMillis();
+        HashMap<Character, Integer> map = new HashMap<>();
+        int distance = 0;
+
+        map.put('r', 0);
+        map.put('o', 1);
+        map.put('y', 2);
+        map.put('g', 3);
+        map.put('b', 4);
+        map.put('v', 5);
+
+        String waypoints = "roygbvroygbv";
+        int robot = 0;
+
+        for (char c : program.toCharArray()) {
+            String s = waypoints.substring(robot + 1);
+            distance += s.indexOf(c) + 1;
+            robot = map.get(c);
+        }
+
+        System.out.print("Part 1: " + distance);
+        System.out.println(", " + (System.currentTimeMillis() - startTime) + "ms");
+
+        // Part 2;
+
+        final long p2StartTime = System.currentTimeMillis();
+        int[] count = new int[6];
+
+        for (char c : program.toCharArray()) {
+            count[map.get(c)]++;
+        }
+
+        int newDistance = 0;
+
+        newDistance += count[0] * 6;
+        count[0] = 0;
+        robot = 0;
+
+        while (furthest(count) > 0) {
+            int pos = furthest(count);
+
+            if (robot > 0) {
+                newDistance += 6 - Math.abs(robot - pos);
+            } else {
+                newDistance += pos;
+            }
+            
+            count[pos]--;
+            newDistance += count[pos] * 6;
+            count[pos] = 0;
+            robot = pos;
+        }
+
+        System.out.print("Part 2: " + newDistance);
+        System.out.println(", " + (System.currentTimeMillis() - p2StartTime) + "ms");
+    }
+
+    private static int furthest(int[] count) {
+        for (int i = 5; i >= 0; i--) {
+            if (count[i] > 0) {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+}
