@@ -47,37 +47,21 @@ public class day02 {
         }
 
         int newDistance = 0;
+        robot = 6;
 
         newDistance += count[0] * 6;
-        count[0] = 0;
-        robot = 0;
 
-        while (furthest(count) > 0) {
-            int pos = furthest(count);
-
-            if (robot > 0) {
-                newDistance += 6 - Math.abs(robot - pos);
-            } else {
-                newDistance += pos;
+        for (int i = 5; i > 0; i--) {
+            if (count[i] > 0) {
+                newDistance += 6 - Math.abs(robot - i);
+                count[i]--;
+                newDistance += count[i] * 6;
+                robot = i;
             }
-            
-            count[pos]--;
-            newDistance += count[pos] * 6;
-            count[pos] = 0;
-            robot = pos;
         }
 
         System.out.print("Part 2: " + newDistance);
         System.out.println(", " + (System.currentTimeMillis() - p2StartTime) + "ms");
     }
-
-    private static int furthest(int[] count) {
-        for (int i = 5; i >= 0; i--) {
-            if (count[i] > 0) {
-                return i;
-            }
-        }
-
-        return -1;
-    }
 }
+   
