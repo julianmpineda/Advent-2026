@@ -1,0 +1,71 @@
+import java.io.*;
+import java.util.*;
+
+public class day03 {
+    public static void main(String[] args) {
+
+        List<String> map = new ArrayList<>();
+
+        try {
+            File myObj = new File("src/data/data03.txt");
+            Scanner myReader = new Scanner(myObj);
+
+            while (myReader.hasNextLine()) {
+                map.add(myReader.nextLine());
+            }
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        }
+
+        final long startTime = System.currentTimeMillis();
+        int height = map.size(), width = map.get(0).length();
+        HashSet<String> trees = new HashSet<>();
+
+        for (int x = 0; x < width; x++) {
+            for (int y = 0; y < height; y++) {
+                if (map.get(y).charAt(x) == '#') {
+                    trees.add(int2str(x, y));
+                }
+            }
+        }
+
+        int squares = 0;
+
+        for (String s : trees) {
+            int[] t = str2int(s);
+            int down = 1, right = 1;
+
+            while (down < height && right < width) {
+                if (trees.contains(int2str(t[0] + down, t[1]))) {
+                    if (trees.contains(int2str(t[0], t[1] + right))) {
+                        if (trees.contains(int2str(t[0] + down, t[1] + right))) {
+                            squares++;
+                        }
+                    }
+                }
+                down++;
+                right++;
+            }
+        }
+
+        System.out.print("Part 1: " + squares + ", ");
+        System.out.println((System.currentTimeMillis() - startTime) + " ms");
+
+    }
+
+    private static String int2str(int x, int y) {
+        StringBuilder point = new StringBuilder();
+
+        point.append(x);
+        point.append(',');
+        point.append(y);
+
+        return point.toString();
+    }
+
+    private static int[] str2int(String s) {
+        String[] point = s.split(",");
+
+        return new int[]{Integer.parseInt(point[0]), Integer.parseInt(point[1])};
+    }
+}
