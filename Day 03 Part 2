@@ -1,0 +1,93 @@
+import java.io.*;
+import java.util.*;
+
+public class day03 {
+    public static void main(String[] args) {
+
+        List<String> map = new ArrayList<>();
+
+        try {
+            File myObj = new File("src/data/data03.txt");
+            Scanner myReader = new Scanner(myObj);
+
+            while (myReader.hasNextLine()) {
+                map.add(myReader.nextLine());
+            }
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        }
+
+        final long startTime = System.currentTimeMillis();
+
+        int length = map.size();
+        HashSet<String> trees = new HashSet<>();
+
+        for (int x = 0; x < length; x++) {
+            for (int y = 0; y < length; y++) {
+                if (map.get(y).charAt(x) == '#') {
+                    trees.add(int2str(x, y));
+                }
+            }
+        }
+
+        int squares = 0;
+
+        for (String s : trees) {
+            int[] t = str2int(s);
+            int space = 1;
+
+            while (space < length) {
+                if (trees.contains(int2str(t[0] + space, t[1]))) {
+                    if (trees.contains(int2str(t[0], t[1] + space))) {
+                        if (trees.contains(int2str(t[0] + space, t[1] + space))) {
+                            squares++;
+                        }
+                    }
+                }
+                space++;
+            }
+        }
+
+        System.out.print("Part 1: " + squares + ", ");
+        System.out.println((System.currentTimeMillis() - startTime) + " ms");
+
+        // Part 2
+
+        final long p2StartTime = System.currentTimeMillis();
+
+        for (String s : trees) {
+            int[] t = str2int(s);
+
+            for (int a = 1; a < length; a++) {
+                for (int b = 1; b < length; b++) {
+                    if (trees.contains(int2str(t[0] + a, t[1] - b))) {
+                        if (trees.contains(int2str(t[0] + b, t[1] + a))) {
+                            if (trees.contains(int2str(t[0] + a + b, t[1] + a - b))) {
+                                squares++;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        System.out.print("Part 2: " + squares + ", ");
+        System.out.println((System.currentTimeMillis() - p2StartTime) + " ms");
+    }
+
+    private static String int2str(int x, int y) {
+        StringBuilder point = new StringBuilder();
+
+        point.append(x);
+        point.append(',');
+        point.append(y);
+
+        return point.toString();
+    }
+
+    private static int[] str2int(String s) {
+        String[] point = s.split(",");
+
+        return new int[]{Integer.parseInt(point[0]), Integer.parseInt(point[1])};
+    }
+}
