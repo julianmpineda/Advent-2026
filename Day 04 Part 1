@@ -1,0 +1,76 @@
+import java.io.*;
+import java.util.*;
+
+public class day04 {
+    public static void main(String[] args) {
+
+        List<String> barcodes = new ArrayList<>();
+
+        try {
+            File myObj = new File("src/data/data04.txt");
+            Scanner myReader = new Scanner(myObj);
+
+            while (myReader.hasNextLine()) {
+                barcodes.add(myReader.nextLine());
+            }
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        }
+
+        final long startTime = System.currentTimeMillis();
+        int count = 0;
+
+        for (String b : barcodes) {
+            boolean flag = true;
+
+            for (int i = 1; i < b.length(); i++) {
+                flag = true;
+                List<String> instr = new ArrayList<>();
+
+                for (int j = 0; j < b.length(); j += i) {
+                    if ((j + i) > b.length()) {
+                        instr.add(b.substring(j));
+                        break;
+                    }
+                    instr.add(b.substring(j, j + i));
+                }
+
+                for (int m = 0; m < i; m++) {
+                    char base = instr.get(0).charAt(m);
+
+                    for (int n = 1; n < instr.size(); n++) {
+                        if (instr.get(n).length() <= m) {
+                            // Catches index error when last string is shorter.
+                            break;
+                        }
+
+                        char test = instr.get(n).charAt(m);
+
+                        if (base == '?') {
+                            base = test;
+                        } else if (base != test && test != '?') {
+                            flag = false;
+                            break;
+                        }
+                    }
+
+                    if (!flag) {
+                        break;
+                    }
+                }
+
+                if (flag) {
+                    count += i;
+                    break;
+                }
+            }
+
+            if (!flag) {
+                count += b.length();
+            }
+        }
+
+        System.out.print("Part 1: " + count);
+        System.out.println(", " + (System.currentTimeMillis()- startTime) + " ms");
+    }
+}
