@@ -1,0 +1,74 @@
+import java.io.*;
+import java.util.*;
+
+public class day04 {
+    public static void main(String[] args) {
+
+        List<String> barcodes = new ArrayList<>();
+
+        try {
+            File myObj = new File("src/data/data04.txt");
+            Scanner myReader = new Scanner(myObj);
+
+            while (myReader.hasNextLine()) {
+                barcodes.add(myReader.nextLine());
+            }
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        }
+
+        long p1StartTime = System.currentTimeMillis();
+        int p1Count = 0;
+
+        for (String b : barcodes) {
+            p1Count += match(b);
+        }
+
+        System.out.print("Part 1: " + p1Count);
+        System.out.println(", " + (System.currentTimeMillis()- p1StartTime) + " ms");
+
+        // Part 2
+
+        long p2StartTime = System.currentTimeMillis();
+        StringBuilder p2Barcode = new StringBuilder();
+
+        for (String b2 : barcodes) {
+            p2Barcode.append(b2);
+        }
+
+        int p2Count = match(p2Barcode.toString());
+
+        System.out.print("Part 2: " + p2Count);
+        System.out.println(", " + (System.currentTimeMillis() - p2StartTime) + " ms");
+    }
+
+    private static int match(String code) {
+
+        // Test interval
+        for (int i = 1; i < code.length(); i++) {
+            boolean found = true;
+
+            // String Start
+            for (int j = 0; j < i && found; j++) {
+                char base = code.charAt(j);
+
+                /// Interval jump within string
+                for (int k = j; k < code.length() && found; k += i) {
+                    char test = code.charAt(k);
+
+                    if (base == '?') {
+                        base = test;
+                    } else if (base != test && test != '?') {
+                        found = false;
+                    }
+                }
+            }
+
+            if (found) {
+                return i;
+            }
+        }
+
+        return code.length();
+    }
+}
