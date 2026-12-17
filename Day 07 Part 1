@@ -1,0 +1,75 @@
+import java.io.*;
+import java.util.*;
+
+public class day07 {
+    public static void main(String[] args) {
+
+        List<String> locations = new ArrayList<>();
+
+        try {
+            File myObj = new File("src/data/data07.txt");
+            Scanner myReader = new Scanner(myObj);
+
+            while (myReader.hasNextLine()) {
+                locations.add(myReader.nextLine());
+            }
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        }
+
+        long p1StartTime = System.currentTimeMillis();
+        Map<String, int[]> map = new HashMap<>();
+
+        while (!map.containsKey("SHOVEL")) {
+            for (int i = 0; i < locations.size(); i++) {
+                String s = locations.get(i);
+                String[] split = s.split(" |,");
+
+                if (s.contains("is at")) {
+                    map.putIfAbsent(split[0], new int[]{Integer.parseInt(split[3]), Integer.parseInt(split[4])});
+                } else if (s.contains("from")) {
+                    int x1 = 0, y1 = 0;
+
+                    if (map.keySet().contains(split[5])) {
+                        x1 = map.get(split[5])[0];
+                        y1 = map.get(split[5])[1];
+                    } else {
+                        continue;
+                    }
+
+                    int x2 = 0, y2 = 0;
+
+                    if (split[2].charAt(0) == '+') {
+                        x2 = Integer.parseInt(split[2].substring(1));
+                    } else {
+                        x2 = Integer.parseInt(split[2]);
+                    }
+
+                    if (split[3].charAt(0) == '+') {
+                        y2 = Integer.parseInt(split[3].substring(1));
+                    } else {
+                        y2 = Integer.parseInt(split[3]);
+                    }
+
+                    map.put(split[0], new int[]{x1 + x2, y1 + y2});
+
+                } else if (s.contains("between")) {
+                    if (map.containsKey(split[3]) && map.containsKey(split[5])) {
+                        int xDiff = Math.abs(map.get(split[3])[0] - map.get(split[5])[0]) / 2;
+                        int yDiff = Math.abs(map.get(split[3])[1] - map.get(split[5])[1]) / 2;
+
+                        int x = Math.min(map.get(split[3])[0],map.get(split[5])[0]) + xDiff;
+                        int y = Math.min(map.get(split[3])[1],map.get(split[5])[1]) + yDiff;
+
+                        map.put(split[0], new int[]{x, y});
+                    }
+                }
+            }
+        }
+
+        System.out.print("Part 1: SHOVEL is at " + map.get("SHOVEL")[0] + "," + map.get("SHOVEL")[1]);
+        System.out.println(", " + (System.currentTimeMillis() - p1StartTime) + " ms");
+
+    }
+
+}
