@@ -1,0 +1,28 @@
+public class day08 {
+    public static void main(String[] args) {
+        String seed = "qkftmdcw";
+        int start = 1485, length = 16;
+        long p1StartTime = System.currentTimeMillis();
+
+        StringBuilder exp = new StringBuilder(seed);
+        int count = 0;
+
+        while (exp.length() < start + length){
+            exp.append(revStr(exp, count, count));
+            count++;
+        }
+      
+        System.out.print("Part 1: " + exp.substring(start -1, start + length - 1));
+        System.out.println(", " + (System.currentTimeMillis() - p1StartTime) + " ms");
+    }
+
+    private static String revStr(StringBuilder s, int start, int step) {
+        StringBuilder rev = new StringBuilder();
+
+        for (int i = step; i >= 0; i--) {
+            rev.append(s.charAt(start + i));
+        }
+
+        return rev.toString();
+    }
+}
