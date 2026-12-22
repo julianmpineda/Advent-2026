@@ -1,0 +1,65 @@
+import java.io.*;
+import java.util.*;
+
+public class day11 {
+    public static void main(String[] args) {
+
+        List<String> program = new ArrayList<>();
+
+        try {
+            File myObj = new File("src/data/data11.txt");
+            Scanner myReader = new Scanner(myObj);
+
+            while (myReader.hasNextLine()) {
+                program.add(myReader.nextLine());
+            }
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        }
+
+        long p1StartTime = System.currentTimeMillis();
+
+        // Part 1
+
+        long acc = 2026;
+
+        for (String i : program) {
+            String[] instr = i.split(" ");
+            
+        /*
+           0    1    2     3    4    5     6    7    8
+          acc | = | acc  | + | 48  | if | acc | < | 460
+          acc | = | 1538 | - | acc
+          acc | = | 2109 | - | acc | if | acc | > | 1055
+          acc | = | acc  | + | 513
+         */
+
+            int sign = 1;
+
+            if (instr[3].equals("-")) {
+                sign = -1;
+            }
+
+            if (instr.length == 9) {
+                if (instr[7].equals(">")) {
+                    if (acc < Long.parseLong(instr[8])) {
+                        continue;
+                    }
+                } else {
+                    if (acc > Long.parseLong(instr[8])) {
+                        continue;
+                    }
+                }
+            }
+
+            if (instr[2].equals("acc")) {
+                acc += Long.parseLong(instr[4]) * sign;
+            } else {
+                acc = Long.parseLong(instr[2]) + (acc * sign);
+            }
+        }
+
+        System.out.print("Part 1 : " + acc);
+        System.out.println(" " + (System.currentTimeMillis() - p1StartTime) + " ms");
+    }
+}
